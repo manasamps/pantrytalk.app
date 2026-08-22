@@ -331,6 +331,11 @@
           <td>Cloudflare KV (processor)</td>
         </tr>
         <tr>
+          <td>Anonymous product analytics</td>
+          <td>Coarse event counts (e.g. voice/receipt parse outcomes, app version, shopping country, platform) — no item names, no user id in event rows</td>
+          <td>Supabase Postgres (processor)</td>
+        </tr>
+        <tr>
           <td>Optional contributions</td>
           <td>Anonymised ingredient-mapping votes (if you opt in)</td>
           <td>Our API / cloud storage (processor)</td>
@@ -381,6 +386,15 @@
       pantry database.
     </p>
     <p>
+      When you enable cloud AI, you may also confirm store details on a receipt (name, city,
+      postal/pincode, optional website). If “Contribute specialty store sightings” is on,
+      those store details may be prepared on your device together with specialty (Exotic)
+      item names so anonymous community knowledge can help other shoppers in a later update.
+      Contributions do <strong>not</strong> include card numbers, payment details, loyalty
+      IDs, receipt images, or your account identity. You can turn contribution or receipt
+      scanning off in Settings, and skip sharing on any individual receipt.
+    </p>
+    <p>
       <strong>Please note:</strong> Receipts may contain personal information (store name,
       partial payment details, loyalty IDs). Share only receipts you are comfortable
       processing, and review parsed lines before confirming.
@@ -389,11 +403,12 @@
     <h3>Usage limits</h3>
     <p>
       Cloud AI features (voice dictation and receipt scanning) are subject to
-      <strong>fair-use</strong> usage limits (for example, a weekly parse quota). These
-      limits are <strong>not</strong> a paid subscription or billing cycle — PantryTalk
-      does not charge for AI parses. To enforce fair use, we store a pseudonymous
-      device identifier and your signed-in user ID together with parse counts. This does
-      <strong>not</strong> include the content of your lists or receipts.
+      <strong>weekly parse quotas</strong> (Free and PantryTalk Plus tiers). Quotas
+      reset each Monday (UTC). PantryTalk Plus is an optional paid subscription that
+      raises the weekly AI limit and unlocks related features described in the App;
+      Free-tier AI parses are not billed per request. To enforce limits, we store a
+      pseudonymous device identifier and your signed-in user ID together with parse
+      counts. This does <strong>not</strong> include the content of your lists or receipts.
     </p>
     <p>
       Limits may be adjusted at any time at the developer’s discretion (for example, to
@@ -568,7 +583,7 @@
       <li><strong>On-device data:</strong> kept until you delete items, clear app data, or uninstall.</li>
       <li><strong>Shared grocery lists (cloud):</strong> kept while the list is active and you remain a member; archived when the owner stops sharing; deleted on account deletion request where feasible.</li>
       <li><strong>Voice audio &amp; receipt files:</strong> not retained after the parse request completes.</li>
-      <li><strong>Quota / usage counters:</strong> retained per weekly usage period (currently reset each Monday, UTC), then reset or aggregated. This is a fair-use limit while the app remains free — not a billing cycle.</li>
+      <li><strong>Quota / usage counters:</strong> retained per weekly usage period (currently reset each Monday, UTC), then reset or aggregated. Counters enforce Free vs PantryTalk Plus weekly AI limits.</li>
       <li><strong>Authentication records:</strong> retained while your account is active; deleted on account deletion request.</li>
       <li><strong>Optional mapping votes:</strong> retained only as long as needed for the dictionary feature.</li>
     </ul>
@@ -631,7 +646,8 @@
       <p>© 2026 PantryTalk. All rights reserved.</p>
       <p>
         <a href="https://pantrytalk.de">pantrytalk.de</a> ·
-        <a href="terms.html">Terms of Service</a>
+        <a href="terms.html">Terms of Service</a> ·
+        <a href="eula.html">EULA</a>
       </p>
     </footer>
   </div>
