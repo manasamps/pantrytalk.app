@@ -235,15 +235,14 @@
         <strong>live grocery alerts</strong> (PantryTalk Plus or Shared Household members)
         may use a push token so we can notify you when someone adds items — Free users on
         free shared lists do <strong>not</strong> receive these alerts. We do
-        <strong>not</strong> use that data for advertising. Optional cloud AI (voice
-        dictation and receipt scanning) sends only what is needed for each request; audio
-        and receipt files are processed in memory and are <strong>not stored</strong> on our
-        servers after the request completes.
+        <strong>not</strong> use that data for advertising. Optional cloud AI sends only the
+        audio or images needed for each request you start; that media is processed for the
+        request and is <strong>not stored</strong> on our servers afterward.
       </p>
     </div>
 
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective date: July 2026 · Last updated: 30 August 2026</p>
+    <p class="effective">Effective date: July 2026 · Last updated: 5 September 2026</p>
 
     <nav class="toc" aria-label="Table of contents">
       <p>Contents</p>
@@ -262,6 +261,7 @@
         <li><a href="#processors">Third-party processors</a></li>
         <li><a href="#legal-bases">Legal bases (GDPR)</a></li>
         <li><a href="#retention">Retention</a></li>
+        <li><a href="#discontinuation">If the service ends</a></li>
         <li><a href="#transfers">International transfers</a></li>
         <li><a href="#rights">Your rights</a></li>
         <li><a href="#children">Children</a></li>
@@ -310,58 +310,53 @@
         </tr>
         <tr>
           <td>Shared grocery list data</td>
-          <td>List name, items, check-off state, invite code, owner/member role — only when you choose “Share with someone” or join via invite. Free: up to 1 list · up to 3 people; Pro: up to 10 lists · up to 5 people each</td>
-          <td>Supabase Postgres (processor)</td>
+          <td>List name, items, check-off state, invite details, roles — only when you choose to share or join. Plan limits are shown in the App</td>
+          <td>Our cloud database (processor)</td>
         </tr>
         <tr>
           <td>Shared Household data</td>
           <td>Household membership; synced grocery, pantry, receipts, and related household rows when you create or join a Shared Household</td>
-          <td>Supabase Postgres (processor)</td>
+          <td>Our cloud database (processor)</td>
         </tr>
         <tr>
           <td>Push notification tokens</td>
-          <td>FCM device token, platform (Android/iOS), linked to your signed-in user id — only if notifications are enabled and you are eligible for live grocery alerts</td>
-          <td>Supabase Postgres + Google Firebase (processors)</td>
+          <td>Device push token and platform, linked to your signed-in user id — only if notifications are enabled and you are eligible for live grocery alerts</td>
+          <td>Our cloud database + push delivery providers</td>
         </tr>
         <tr>
           <td>Live alert metadata</td>
-          <td>Pending notify rows: list or household display name, actor display name, item count (notification bodies do not include full item names)</td>
-          <td>Supabase Postgres (processor; service-operated)</td>
+          <td>Short-lived notify metadata (e.g. list or household label, actor display name, item count) — notification bodies do not include full item names</td>
+          <td>Our cloud (processor; service-operated)</td>
         </tr>
         <tr>
           <td>Receipt metadata</td>
-          <td>Parsed line items; optional last-paid price stored locally (hidden in UI)</td>
+          <td>Parsed line items and related purchase metadata you keep in the App</td>
           <td>On your device (and in Shared Household cloud when that feature is in use)</td>
         </tr>
         <tr>
           <td>Account data</td>
           <td>Google account email and user identifier (when you sign in)</td>
-          <td>Supabase Auth (processor)</td>
+          <td>Our authentication provider</td>
         </tr>
         <tr>
-          <td>Voice input</td>
-          <td>Audio recording while you dictate a list</td>
-          <td>Sent for parsing only; not stored by us</td>
-        </tr>
-        <tr>
-          <td>Receipt images</td>
-          <td>Photos or PDFs you scan or share into the app</td>
-          <td>Sent for parsing only; not stored by us</td>
+          <td>Cloud AI media</td>
+          <td>Audio or images you submit for optional AI features (for example voice, receipt, or shelf photos)</td>
+          <td>Sent for that request only; not stored by us (optional on-device receipt photo copy if you opt in — see §4)</td>
         </tr>
         <tr>
           <td>Usage &amp; device identifiers</td>
-          <td>Anonymous device ID, parse counts for weekly AI quotas</td>
-          <td>Cloudflare KV (processor)</td>
+          <td>Pseudonymous device ID and parse counts for fair-use AI limits</td>
+          <td>Our API / quota infrastructure (processor)</td>
         </tr>
         <tr>
           <td>Anonymous product analytics</td>
-          <td>Coarse event counts (e.g. voice/receipt parse outcomes, app version, shopping country, platform) — no item names, no user id in event rows. You can turn this off under Settings → AI &amp; Usage.</td>
-          <td>Supabase Postgres (processor)</td>
+          <td>Coarse event counts (feature outcomes, app version, shopping country, platform) — no item names, no user id in event rows. You can turn this off in Settings</td>
+          <td>Our cloud database (processor)</td>
         </tr>
         <tr>
           <td>Optional contributions</td>
           <td>Anonymised ingredient-mapping votes (if you opt in)</td>
-          <td>Our API / cloud storage (processor)</td>
+          <td>Our cloud (processor)</td>
         </tr>
       </tbody>
     </table>
@@ -390,52 +385,44 @@
 
     <h2 id="cloud-features">4. Optional cloud features</h2>
     <p>
-      Cloud processing is <strong>optional</strong> and requires you to sign in with Google
-      and enable AI features in Settings. These features include:
+      Cloud processing is <strong>optional</strong>. It requires Google sign-in and enabling
+      the relevant features in Settings. Current optional cloud AI uses include converting
+      voice or images you submit (for example receipts or photos of food) into suggested
+      grocery or pantry lines.
     </p>
 
-    <h3>Voice dictation</h3>
+    <h3>Cloud AI processing</h3>
     <p>
-      When you tap the microphone, audio is recorded on your device and sent over HTTPS to our
-      API at <code>api.pantrytalk.app</code>. The API forwards it to Google’s Gemini model to
-      extract item names and quantities. The audio is processed for that request only and is
-      not retained on our infrastructure.
-    </p>
-
-    <h3>Receipt scanning</h3>
-    <p>
-      When you photograph, import, or share a receipt, the image or PDF is sent to the same
-      API for parsing. Our system is instructed to extract product lines and ignore headers,
-      totals, payment details, and card numbers where possible. The receipt file is
-      <strong>not saved</strong> on our servers after parsing. Parsed items are shown to you
-      for review before anything is saved — and only approved lines are written to your local
-      pantry database.
+      When you start an AI request, the audio or image for that request is sent over an
+      encrypted connection to our API and processed by a third-party AI provider. We use the
+      result to show you suggested items. Media for the request is <strong>not retained</strong>
+      on our servers after processing completes. Nothing is written to your lists or pantry
+      until you review and confirm.
     </p>
     <p>
-      When you enable cloud AI, you may also confirm store details on a receipt (name, city,
-      postal/pincode, optional website). If “Contribute specialty store sightings” is on,
-      those store details may be prepared on your device together with specialty (Exotic)
-      item names so anonymous community knowledge can help other shoppers in a later update.
-      Contributions do <strong>not</strong> include card numbers, payment details, loyalty
-      IDs, receipt images, or your account identity. You can turn contribution or receipt
-      scanning off in Settings, and skip sharing on any individual receipt.
+      Optionally, you may keep a <strong>compressed copy of a receipt image on your device
+      only</strong>. That archive is controlled in Settings and is not uploaded to our servers,
+      Shared Household sync, or cloud backup. On-device retention follows the App’s receipt-history
+      rules for your plan. You are responsible for storage on your device.
     </p>
     <p>
-      <strong>Please note:</strong> Receipts may contain personal information (store name,
-      partial payment details, loyalty IDs). Share only receipts you are comfortable
-      processing, and review parsed lines before confirming.
+      If you enable optional community contribution settings, limited store or mapping details
+      you confirm may be prepared so anonymous community knowledge can help other shoppers.
+      Contributions do <strong>not</strong> include payment details, loyalty IDs, raw receipt
+      images, or your account identity. You can turn these options off in Settings.
+    </p>
+    <p>
+      <strong>Please note:</strong> Receipts and photos may contain personal information.
+      Submit only content you have the right to process, and review AI results before confirming.
     </p>
 
     <h3>Usage limits</h3>
     <p>
-      Cloud AI features (voice dictation and receipt scanning) are subject to
-      <strong>weekly parse quotas</strong> (Free and Pro tiers under the PantryTalk Plus
-      subscription umbrella). Quotas reset each Monday (UTC). <strong>Pro</strong> is an
-      optional paid plan (sold as PantryTalk Plus in Settings) that raises the weekly AI
-      limit and unlocks related features described in the App; Free-tier AI parses are not
-      billed per request. To enforce limits, we store a
-      pseudonymous device identifier and your signed-in user ID together with parse
-      counts. This does <strong>not</strong> include the content of your lists or receipts.
+      Cloud AI features are subject to <strong>fair-use parse limits</strong> that differ by
+      plan (Free and optional paid plans under PantryTalk Plus). Current limits and reset timing
+      are shown in the App and may change. To enforce limits, we store a pseudonymous device
+      identifier and your signed-in user ID together with parse counts — not the content of
+      your lists or the media you submitted.
     </p>
     <p>
       Limits may be adjusted at any time at the developer’s discretion (for example, to
@@ -445,7 +432,7 @@
 
     <h3>Ingredient matching contributions</h3>
     <p>
-      If you explicitly enable “Help improve ingredient matching” in Settings, anonymised
+      If you explicitly enable optional ingredient-matching help in Settings, anonymised
       mapping votes may be sent to improve shared dictionary quality. This is
       <strong>off by default</strong> and can be disabled at any time.
     </p>
@@ -455,60 +442,53 @@
       The <strong>Pro</strong> plan (under PantryTalk Plus) may offer optional
       <strong>cloud backup</strong> of a snapshot of your
       local pantry data. This is <strong>off by default</strong> until you enable it in
-      Settings and confirm the notice. Circle subscribers do not receive cloud backup.
+      Settings and confirm the notice. Other plans may not include cloud backup.
     </p>
     <ul>
-      <li>Snapshots are stored in our cloud (Supabase Storage) under your Google account. They are <strong>not</strong> protected by a separate passphrase — restore uses the same Google sign-in on a new device.</li>
-      <li>We retain up to <strong>5</strong> snapshots per account for up to <strong>90 days</strong>, then delete older copies.</li>
-      <li>Shared Household admins may optionally include synced household shelf data in their backup. Other household members cannot access your cloud backups.</li>
-      <li>We may access backup blobs for support, abuse prevention, and retention enforcement.</li>
+      <li>Snapshots are stored in our cloud under your signed-in account. They are <strong>not</strong> protected by a separate passphrase — restore uses the same sign-in on a new device.</li>
+      <li>We retain a limited number of snapshots for a limited period (details shown in the App), then delete older copies.</li>
+      <li>Household admins may optionally include synced household pantry data in their backup. Other household members cannot access your cloud backups.</li>
+      <li>We may access backup data for support, abuse prevention, and retention enforcement. Cloud backup is <strong>not</strong> a guarantee of permanent storage — see §15.</li>
     </ul>
 
     <h2 id="shared-lists">6. Shared grocery lists (your choice)</h2>
     <p>
       Live grocery list sharing is <strong>entirely optional</strong>. Nothing is uploaded
-      until you tap <strong>Share with someone</strong> on a list (or join someone else’s
-      list with an invite code). Before the first share or join, the app shows a short
-      cloud-sharing notice; by continuing you agree to this Privacy Policy and the Terms
-      for list sharing. Limits depend on plan: <strong>Free</strong> — up to
-      <strong>1</strong> shared list with up to <strong>3</strong> people;
-      <strong>Pro</strong> (PantryTalk Plus) — up to <strong>10</strong> shared lists with
-      up to <strong>5</strong> people each. Circle does not raise free shared-list caps
-      (Shared Household is separate — see §7). You must be signed in with Google to use this
-      feature. PantryTalk is <strong>not</strong> a public social network — shared lists are
-      <strong>invite-only</strong>, not discoverable in the app, and visible only to people
-      who receive a valid invite code or link from you or the list owner.
+      until you choose to share a list or join with an invite. Before the first share or join,
+      the app shows a short cloud-sharing notice; by continuing you agree to this Privacy
+      Policy and the Terms for list sharing. Plan limits (how many lists and people) are shown
+      in the App. You must be signed in with Google. PantryTalk is <strong>not</strong> a
+      public social network — shared lists are <strong>invite-only</strong>, not discoverable
+      in the app, and visible only to people who receive a valid invite from you or the list
+      owner.
     </p>
     <p>When you choose to share or join:</p>
     <ul>
       <li>
-        The shared list’s name, items (names, quantities, units, categories, bought/checked
-        state), and membership (who is owner or member) are stored in Supabase Postgres so
-        participants can sync edits in real time.
+        The shared list’s name, items, check-off state, and membership are stored in our cloud
+        so participants can sync edits.
       </li>
       <li>
-        Your <strong>pantry inventory stays on your device</strong> and is not shared through
-        this feature. Only the list owner can move bought items from a shared list into their
-        local pantry.
+        Your <strong>pantry inventory stays on your device</strong> for this feature and is not
+        shared through free list sharing. Only the list owner can move bought items from a
+        shared list into their local pantry.
       </li>
       <li>
-        <strong>Live grocery alerts</strong> for free shared lists require
-        <strong>PantryTalk Plus</strong>. Partners on Free without Plus or Shared Household
-        membership do <strong>not</strong> receive partner-add notifications (the list still
-        syncs). See §8.
+        <strong>Live grocery alerts</strong> for free shared lists require a paid Plus
+        entitlement (or Shared Household membership). Partners without that entitlement still
+        sync the list but do <strong>not</strong> receive partner-add notifications. See §8.
       </li>
       <li>
-        Invite codes and <code>https://pantrytalk.de/join.html?code=…</code> links let others join; the list
-        owner can stop sharing, which archives the cloud list and invalidates the invite.
+        Invites let others join; the list owner can stop sharing, which ends live sync and
+        invalidates the invite for new joins.
       </li>
       <li>
-        You may also export a <strong>plain-text snapshot</strong> of a list through your
-        device’s share sheet (for example, to Messages or WhatsApp). That export is
-        initiated by you and leaves PantryTalk through the operating system — we do not
-        control how recipients use it.
+        You may export a <strong>plain-text snapshot</strong> of a list through your device’s
+        share sheet. That export is initiated by you and leaves PantryTalk through the
+        operating system — we do not control how recipients use it.
       </li>
       <li>
-        If you never share and never join, your grocery lists behave as before — local only.
+        If you never share and never join, your grocery lists stay local only.
       </li>
     </ul>
     <p>
@@ -520,44 +500,35 @@
 
     <h2 id="shared-household">7. Shared Household (optional)</h2>
     <p>
-      Shared Household is <strong>optional</strong> and tied to paid access
-      (<strong>Pro</strong> or <strong>Circle</strong> under PantryTalk Plus) or membership
-      in a household someone else created. When you create or join, selected grocery, pantry,
-      receipt, and related household data sync via our cloud so members stay aligned.
-      Invite and approve controls who joins (maximum <strong>5</strong> people). You can
-      leave; admins control household lifecycle as described in the App. Shared Household is
-      <strong>not</strong> a public social network — membership is invite/approve only.
+      Shared Household is <strong>optional</strong> and tied to paid access under PantryTalk
+      Plus or membership in a household someone else created. When you create or join,
+      selected grocery, pantry, receipt, and related household data sync via our cloud so
+      members stay aligned. Invite and approve controls who joins (member limits are shown
+      in the App). You can leave; admins control household lifecycle as described in the App.
+      Shared Household is <strong>not</strong> a public social network — membership is
+      invite/approve only.
     </p>
     <p>
-      Household cloud data is used to operate sync and related household features (for
-      example Fair Share settle-up). It is <strong>not</strong> used for advertising.
-      Reporting misuse follows the same channels as shared lists (§9).
+      Household cloud data is used to operate sync and related household features. It is
+      <strong>not</strong> used for advertising. Reporting misuse follows the same channels
+      as shared lists (§9).
     </p>
 
     <h2 id="live-alerts">8. Live grocery alerts &amp; push notifications</h2>
     <p>
-      <strong>What:</strong> Batched alerts when someone else adds grocery items to a Shared
-      Household list, or to a free shared list when you have PantryTalk Plus. The notification
-      title is the list name; the body is of the form “{Name} added N item(s)”. These alerts
-      are not sent for pantry edits or checkmarks.
+      When eligible and enabled, we may send batched alerts when someone else adds grocery
+      items to a shared list or Shared Household list. Alerts are a convenience only; they may
+      be delayed or missed. Eligibility (for example paid Plus or Shared Household membership)
+      is shown in the App. Free users on free shared lists without that entitlement do
+      <strong>not</strong> receive these alerts.
     </p>
     <p>
-      <strong>Who:</strong> Users with PantryTalk Plus (<strong>Pro</strong> or
-      <strong>Circle</strong>) or Shared Household members. <strong>Free shared-list-only
-      users do not receive live alerts.</strong>
-    </p>
-    <p>
-      <strong>How:</strong> When master notifications and Live grocery alerts are on in
-      Settings, and you are eligible, we may store a Firebase Cloud Messaging (FCM) device
-      token linked to your signed-in account and deliver pushes via FCM (on iPhone, Firebase
-      may use Apple Push Notification service). Local coalesced alerts may also appear while
-      the app is running. Pending notify metadata may include list/household display name,
-      actor display name, and item count — not full item names in the notification body.
-    </p>
-    <p>
-      <strong>Control:</strong> Turn off Live grocery alerts or master notifications in
-      Settings → Notifications, or sign out — we stop registering tokens and remove stored
-      tokens when those actions apply. Push data is <strong>not</strong> used for advertising.
+      To deliver alerts we may store a device push token linked to your signed-in account and
+      use a push-delivery provider. Short-lived notify metadata may include a list or household
+      label, an actor display name, and an item count — not full item names in the notification
+      body. Turn off live grocery alerts or master notifications in Settings, or sign out, to
+      stop registration; we remove stored tokens when those actions apply. Push data is
+      <strong>not</strong> used for advertising.
     </p>
 
     <h2 id="reporting">9. Reporting concerns (shared lists, households &amp; abuse)</h2>
@@ -593,9 +564,9 @@
     <p>
       PantryTalk does <strong>not</strong> show third-party advertisements in the app and
       does <strong>not</strong> sell your personal data. Grocery lists you choose to store
-      in the cloud for sharing, your pantry data, voice input, receipt images, and account
-      information are <strong>not</strong> used for targeted advertising or shared with
-      advertising networks.
+      in the cloud for sharing, your pantry data, voice input, receipt images, shelf photos,
+      and account information are <strong>not</strong> used for targeted advertising or shared
+      with advertising networks.
     </p>
     <p>
       We use third-party services only as described in this policy (authentication, AI
@@ -608,17 +579,16 @@
       When you enable cloud AI features, you are responsible for how you use them. Before the
       first use, the app shows a short <strong>Enable cloud AI</strong> notice. By tapping
       <strong>Enable cloud AI</strong>, you agree to this Privacy Policy and the Terms of
-      Service for those features. Full details are in those documents; the in-app notice
-      summarizes that audio or receipt images are sent for that request only, that you must
-      review AI results before saving, and that you are responsible for how you use what you keep.
-      Enabling cloud AI turns on voice and receipt features together; you can turn individual
-      features off anytime in Settings.
+      Service for those features. The in-app notice summarizes that audio or photos you submit
+      are sent for that request only, that you must review AI results before saving, and that
+      you are responsible for how you use what you keep. Enabling cloud AI turns on the main
+      AI-related settings together; you can turn individual features off anytime in Settings.
     </p>
     <p>In particular:</p>
     <ul>
       <li>You <strong>review every AI result</strong> before saving items — nothing is added automatically without your confirmation in the review step.</li>
       <li>AI may misread product names, quantities, prices, or categories — <strong>you decide</strong> what to keep in your pantry or grocery list.</li>
-      <li>You only submit receipts and voice input you have the <strong>right to process</strong>, and you accept that receipts may contain personal or payment-related information.</li>
+      <li>You only submit audio, receipts, and photos you have the <strong>right to process</strong>, and you accept that receipts and images may contain personal information.</li>
       <li>Expiry notifications are <strong>reminders only</strong> — not food-safety or medical advice.</li>
       <li>
         Live grocery alerts are a <strong>convenience</strong> only; they may be delayed or
@@ -640,12 +610,12 @@
     </p>
 
     <h2 id="processors">12. Third-party processors</h2>
-    <p>We use trusted providers to deliver authentication, sharing, AI parsing, and optional push:</p>
+    <p>We use trusted providers to deliver authentication, sharing, AI parsing, hosting, and optional push:</p>
     <ul>
-      <li><strong>Supabase</strong> — Google Sign-In authentication (email, user ID); optional shared grocery list and Shared Household storage and sync; optional push token storage and live-alert notify metadata; optional Pro cloud backup storage</li>
-      <li><strong>Google</strong> — Sign-In OAuth; Gemini AI for voice and receipt parsing</li>
-      <li><strong>Google Firebase (FCM)</strong> — delivery of optional push notifications; on iPhone, Firebase may use Apple Push Notification service (APNs)</li>
-      <li><strong>Cloudflare</strong> — API hosting, edge security, and quota storage (KV)</li>
+      <li><strong>Supabase</strong> — authentication; optional shared-list and Shared Household storage and sync; optional push-token and notify metadata; optional cloud backup storage</li>
+      <li><strong>Google</strong> — Sign-In; third-party AI models for optional parsing you request</li>
+      <li><strong>Google Firebase</strong> — optional push notification delivery (and related platform push services where applicable)</li>
+      <li><strong>Cloudflare</strong> — API hosting, edge security, and fair-use quota counters</li>
     </ul>
     <p>
       Each provider processes data only as needed to perform their service. Their own privacy
@@ -681,16 +651,36 @@
     <ul>
       <li><strong>On-device data:</strong> kept until you delete items, clear app data, or uninstall.</li>
       <li><strong>Shared grocery lists (cloud):</strong> kept while the list is active and you remain a member; archived when the owner stops sharing; deleted on account deletion request where feasible.</li>
-      <li><strong>Shared Household (cloud):</strong> kept while membership and the household are active, subject to feature retention rules in the App; deleted or anonymised on account deletion request where feasible.</li>
+      <li><strong>Shared Household (cloud):</strong> kept while membership and the household are active, subject to rules in the App; deleted or anonymised on account deletion request where feasible.</li>
       <li><strong>Push tokens:</strong> kept while you are signed in and live grocery alerts (and master notifications) remain enabled; removed on sign-out or when you disable those settings.</li>
-      <li><strong>Pending live-alert rows:</strong> short-lived until flushed to devices, then removed.</li>
-      <li><strong>Voice audio &amp; receipt files:</strong> not retained after the parse request completes.</li>
-      <li><strong>Quota / usage counters:</strong> retained per weekly usage period (currently reset each Monday, UTC), then reset or aggregated. Counters enforce Free vs Pro weekly AI limits.</li>
+      <li><strong>Pending live-alert rows:</strong> short-lived until delivered or discarded, then removed.</li>
+      <li><strong>Cloud AI media:</strong> not retained on our servers after the request completes. Optionally, a compressed receipt photo may remain on your device only when you opt in.</li>
+      <li><strong>Quota / usage counters:</strong> retained for the current fair-use period shown in the App, then reset or aggregated.</li>
       <li><strong>Authentication records:</strong> retained while your account is active; deleted on account deletion request.</li>
       <li><strong>Optional mapping votes:</strong> retained only as long as needed for the dictionary feature.</li>
+      <li><strong>Service wind-down:</strong> if we discontinue the App or cloud features, cloud personal data is handled as described in §15.</li>
     </ul>
 
-    <h2 id="transfers">15. International transfers</h2>
+    <h2 id="discontinuation">15. If the service ends</h2>
+    <p>
+      We may discontinue the App, website, cloud APIs, sync, backups, push delivery, or related
+      services (in whole or in part). Where practicable we will give reasonable advance notice
+      (for example via the App, website, or store listing).
+    </p>
+    <p>
+      After notice, or when the service ends, we may delete or anonymise cloud personal data
+      we hold (shared lists, Shared Household data, backups, push tokens, account records, and
+      related metadata), subject to legal obligations or abuse investigations. Local data on
+      your device remains under your control until you clear it or uninstall. You should export
+      or copy any information you need before cloud features shut down.
+    </p>
+    <p>
+      Discontinuation does not create a right to continued cloud storage, sync, or paid
+      entitlements beyond what applicable law and the app stores require. Subscription billing
+      and refunds are handled under the Terms of Service and store rules.
+    </p>
+
+    <h2 id="transfers">16. International transfers</h2>
     <p>
       Our processors may process data in the United States and other countries outside your
       home jurisdiction. Where required, we rely on appropriate safeguards such as the EU
@@ -698,7 +688,7 @@
       more information about transfers by contacting us.
     </p>
 
-    <h2 id="rights">16. Your rights under the GDPR</h2>
+    <h2 id="rights">17. Your rights under the GDPR</h2>
     <p>You have the right to:</p>
     <ul>
       <li><strong>Access</strong> — obtain confirmation and a copy of personal data we hold about you.</li>
@@ -716,30 +706,30 @@
       your identity before fulfilling a request.
     </p>
 
-    <h2 id="children">17. Children</h2>
+    <h2 id="children">18. Children</h2>
     <p>
       PantryTalk is not directed at children under 16 in the EEA/UK (or under 13 elsewhere)
       without parental consent. We do not knowingly collect personal data from children. If you
       believe a child has provided us data, contact us and we will delete it promptly.
     </p>
 
-    <h2 id="security">18. Security</h2>
+    <h2 id="security">19. Security</h2>
     <p>
-      We use HTTPS for all API communication, authenticated access for cloud features, and
-      on-device sandboxing for local data. No method of transmission or storage is 100% secure;
-      please keep your device and Google account credentials protected.
+      We use encrypted transport for cloud API communication, authenticated access for cloud
+      features, and on-device sandboxing for local data. No method of transmission or storage
+      is 100% secure; please keep your device and account credentials protected.
     </p>
 
-    <h2 id="changes">19. Changes to this policy</h2>
+    <h2 id="changes">20. Changes to this policy</h2>
     <p>
       We may update this Privacy Policy when features or legal requirements change. We will
       post the new version on this page and update the “Last updated” date. Material changes
       to cloud AI processing may require you to accept updated responsibilities in the app
-      before using voice or receipt features again. Material changes to live list sharing may
+      before using those features again. Material changes to live list sharing may
       require you to accept the shared-list cloud notice again before sharing or joining.
     </p>
 
-    <h2 id="contact">20. Contact</h2>
+    <h2 id="contact">21. Contact</h2>
     <p>
       Questions about privacy, GDPR requests, or reports about shared-list or household abuse:<br>
       <a href="mailto:pantrytalk.app@gmail.com">pantrytalk.app@gmail.com</a>
