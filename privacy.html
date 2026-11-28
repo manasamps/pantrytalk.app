@@ -231,11 +231,11 @@
         someone, that list’s items are stored in our cloud database so invited members can
         edit in real time — sharing is <strong>invite-only</strong> (not public or
         searchable). Optional <strong>Shared Household</strong> can sync pantry, grocery,
-        and related household data among members you approve. Signed-in Free users may
-        create a smaller household; paid plans raise those limits. Optional
-        <strong>live grocery alerts</strong> (PantryTalk Plus or Shared Household members)
-        may use a push token so we can notify you when someone adds items — Free users on
-        free shared lists do <strong>not</strong> receive these alerts. We do
+        and related household data among members you approve. Household size and storage
+        limits are shown in the App. Optional
+        <strong>live grocery alerts</strong> are for Shared Household members
+        and may use a push token so we can notify you when someone adds items. People who
+        only share a grocery list do <strong>not</strong> receive these alerts. We do
         <strong>not</strong> use that data for advertising. Optional cloud AI sends only the
         audio, images, or item names needed for each request you start. Audio and images
         are processed for the request and are <strong>not stored</strong> on our servers
@@ -253,7 +253,7 @@
         <li><a href="#data-we-handle">Data we handle</a></li>
         <li><a href="#local-storage">Local storage on your device</a></li>
         <li><a href="#cloud-features">Optional cloud features</a></li>
-        <li><a href="#cloud-backup">Pro cloud backup (opt-in)</a></li>
+        <li><a href="#cloud-backup">Cloud backup</a></li>
         <li><a href="#shared-lists">Shared grocery lists (your choice)</a></li>
         <li><a href="#shared-household">Shared Household (optional)</a></li>
         <li><a href="#live-alerts">Live grocery alerts &amp; push notifications</a></li>
@@ -308,11 +308,11 @@
         <tr>
           <td>Grocery &amp; pantry data</td>
           <td>Item names, quantities, categories, expiry dates, purchase dates</td>
-          <td>On your device by default; grocery may sync if you share a list (§6); pantry may sync in Shared Household (§7) or Pro backup (§5)</td>
+          <td>On your device by default; grocery may sync if you share a list (§6); pantry may sync in Shared Household (§7). Cloud backup is not currently offered (§5)</td>
         </tr>
         <tr>
           <td>Shared grocery list data</td>
-          <td>List name, items, check-off state, invite details, roles — only when you choose to share or join. Plan limits are shown in the App</td>
+          <td>List name, items, check-off state, invite details, roles — only when you choose to share or join. Limits are shown in the App</td>
           <td>Our cloud database (processor)</td>
         </tr>
         <tr>
@@ -375,7 +375,7 @@
     </p>
     <ul>
       <li>Grocery lists (unless you explicitly share a list to the cloud — see §6)</li>
-      <li>Pantry inventory (on-device by default; may sync in Shared Household — see §7 — or via optional Pro cloud backup — see §5)</li>
+      <li>Pantry inventory (on-device by default; may sync in Shared Household — see §7. Cloud backup is not currently offered — see §5)</li>
       <li>Item quantities, units, categories, and expiry information</li>
       <li>Your chosen display name and kitchen language</li>
       <li>Notification preferences, staple reminder selections, locally scheduled reminders, and (when eligible) registration for optional push delivery — see §8</li>
@@ -383,9 +383,9 @@
       <li>On Android, an optional home-screen widget can show a few grocery item names from this device. That display stays on the device and is not uploaded for the widget itself</li>
     </ul>
     <p>
-      Pantry stays on-device by default. It is <strong>not</strong> uploaded for free shared
+      Pantry stays on-device by default. It is <strong>not</strong> uploaded for shared
       grocery lists. It <strong>may</strong> be synced if you join a
-      <strong>Shared Household</strong>, or included in an optional <strong>Pro cloud backup</strong>.
+      <strong>Shared Household</strong>. Cloud backup is not currently offered.
       Private grocery lists remain on your device only until you share or join. Uninstalling
       the app or using “delete local data” (when available in Settings) removes local
       information from your device.
@@ -410,8 +410,8 @@
     <p>
       Optionally, you may keep a <strong>compressed copy of a receipt image on your device
       only</strong>. That archive is controlled in Settings and is not uploaded to our servers,
-      Shared Household sync, or cloud backup. On-device retention follows the App’s receipt-history
-      rules for your plan. You are responsible for storage on your device.
+      Shared Household sync, or cloud backup.       On-device retention follows the App’s receipt-history
+      rules. You are responsible for storage on your device.
     </p>
     <p>
       If you enable optional community contribution settings, limited store or mapping details
@@ -426,8 +426,8 @@
 
     <h3>Usage limits</h3>
     <p>
-      Cloud AI features are subject to <strong>fair-use parse limits</strong> that differ by
-      plan (Free and optional paid plans under PantryTalk Plus). Current limits and reset timing
+      Cloud AI features are subject to <strong>fair-use parse limits</strong>.
+      Current limits and reset timing
       are shown in the App and may change. To enforce limits, we store a pseudonymous device
       identifier and your signed-in user ID together with parse counts — not the content of
       your lists or the media you submitted.
@@ -461,12 +461,12 @@
       account, we cannot always delete one specific past click.
     </p>
 
-    <h2 id="cloud-backup">5. Pro cloud backup (opt-in)</h2>
+    <h2 id="cloud-backup">5. Cloud backup</h2>
     <p>
-      The <strong>Pro</strong> plan (under PantryTalk Plus) may offer optional
-      <strong>cloud backup</strong> of a snapshot of your
-      local pantry data. This is <strong>off by default</strong> until you enable it in
-      Settings and confirm the notice. Other plans may not include cloud backup.
+      We do <strong>not</strong> currently offer cloud backup. If we enable optional
+      account snapshots later, we will update this policy before that feature stores
+      your data. The points below describe that future processing so you know what it
+      would involve.
     </p>
     <ul>
       <li>Snapshots are stored in our cloud under your signed-in account. They are <strong>not</strong> protected by a separate passphrase — restore uses the same sign-in on a new device.</li>
@@ -498,9 +498,9 @@
         shared list into their local pantry.
       </li>
       <li>
-        <strong>Live grocery alerts</strong> for free shared lists require a paid Plus
-        entitlement (or Shared Household membership). Partners without that entitlement still
-        sync the list but do <strong>not</strong> receive partner-add notifications. See §8.
+        <strong>Live grocery alerts</strong> are for Shared Household members.
+        People who only share a grocery list still sync the list but do
+        <strong>not</strong> receive partner-add notifications. See §8.
       </li>
       <li>
         Invites let others join; the list owner can stop sharing, which ends live sync and
@@ -525,8 +525,7 @@
     <h2 id="shared-household">7. Shared Household (optional)</h2>
     <p>
       Shared Household is <strong>optional</strong>. Any signed-in user may create or join
-      one, within the limits of their plan. Free households are smaller; paid plans under
-      PantryTalk Plus raise member and storage limits. Those limits are shown in the App.
+      one, within the limits shown in the App.
       When you create or join,
       selected grocery, pantry, receipt, and related household data sync via our cloud so
       members stay aligned. Invite and approve controls who joins (member limits are shown
@@ -544,8 +543,8 @@
     <p>
       When eligible and enabled, we may send batched alerts when someone else adds grocery
       items to a shared list or Shared Household list. Alerts are a convenience only; they may
-      be delayed or missed. Eligibility (for example paid Plus or Shared Household membership)
-      is shown in the App. Free users on free shared lists without that entitlement do
+      be delayed or missed. They are sent to Shared Household members when the feature
+      is on. People who only share a grocery list do
       <strong>not</strong> receive these alerts.
     </p>
     <p>
@@ -717,9 +716,8 @@
       or copy any information you need before cloud features shut down.
     </p>
     <p>
-      Discontinuation does not create a right to continued cloud storage, sync, or paid
-      entitlements beyond what applicable law and the app stores require. Subscription billing
-      and refunds are handled under the Terms of Service and store rules.
+      Discontinuation does not create a right to continued cloud storage or sync
+      beyond what applicable law requires.
     </p>
 
     <h2 id="transfers">16. International transfers</h2>
