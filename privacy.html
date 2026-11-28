@@ -230,19 +230,21 @@
         <strong>choose</strong> optional cloud features. If you share a grocery list with
         someone, that list’s items are stored in our cloud database so invited members can
         edit in real time — sharing is <strong>invite-only</strong> (not public or
-        searchable). Optional <strong>Shared Household</strong> (paid plans) can sync pantry,
-        grocery, and related household data among members you approve. Optional
+        searchable). Optional <strong>Shared Household</strong> can sync pantry, grocery,
+        and related household data among members you approve. Signed-in Free users may
+        create a smaller household; paid plans raise those limits. Optional
         <strong>live grocery alerts</strong> (PantryTalk Plus or Shared Household members)
         may use a push token so we can notify you when someone adds items — Free users on
         free shared lists do <strong>not</strong> receive these alerts. We do
         <strong>not</strong> use that data for advertising. Optional cloud AI sends only the
-        audio or images needed for each request you start; that media is processed for the
-        request and is <strong>not stored</strong> on our servers afterward.
+        audio, images, or item names needed for each request you start. Audio and images
+        are processed for the request and are <strong>not stored</strong> on our servers
+        afterward.
       </p>
     </div>
 
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective date: July 2026 · Last updated: 5 September 2026</p>
+    <p class="effective">Effective date: July 2026 · Last updated: 28 November 2026</p>
 
     <nav class="toc" aria-label="Table of contents">
       <p>Contents</p>
@@ -335,12 +337,12 @@
         </tr>
         <tr>
           <td>Account data</td>
-          <td>Google account email and user identifier (when you sign in)</td>
-          <td>Our authentication provider</td>
+          <td>Google account email and user identifier (when you sign in). On Android, Google may also keep a restore credential so a new device you set up can sign you back in</td>
+          <td>Our authentication provider (Google)</td>
         </tr>
         <tr>
           <td>Cloud AI media</td>
-          <td>Audio or images you submit for optional AI features (for example voice, receipt, or shelf photos)</td>
+          <td>Audio or images you submit for optional AI features (for example voice, receipt, menu, or shelf photos), and item names for optional specialty classification</td>
           <td>Sent for that request only; not stored by us (optional on-device receipt photo copy if you opt in — see §4)</td>
         </tr>
         <tr>
@@ -358,6 +360,11 @@
           <td>Anonymised ingredient-mapping votes (if you opt in)</td>
           <td>Our cloud (processor)</td>
         </tr>
+        <tr>
+          <td>Store lookup &amp; shop-link activity</td>
+          <td>Product names you look up in Where to shop. If anonymous statistics are on, a signed-in tap that opens a shop may also record country, an optional postcode, the store, an optional item name, and which screen — not your account id</td>
+          <td>Our cloud database when you are signed in (the shop’s own site applies once you leave the App)</td>
+        </tr>
       </tbody>
     </table>
 
@@ -373,6 +380,7 @@
       <li>Your chosen display name and kitchen language</li>
       <li>Notification preferences, staple reminder selections, locally scheduled reminders, and (when eligible) registration for optional push delivery — see §8</li>
       <li>A diagnostic log file used for troubleshooting (not uploaded automatically)</li>
+      <li>On Android, an optional home-screen widget can show a few grocery item names from this device. That display stays on the device and is not uploaded for the widget itself</li>
     </ul>
     <p>
       Pantry stays on-device by default. It is <strong>not</strong> uploaded for free shared
@@ -387,8 +395,8 @@
     <p>
       Cloud processing is <strong>optional</strong>. It requires Google sign-in and enabling
       the relevant features in Settings. Current optional cloud AI uses include converting
-      voice or images you submit (for example receipts or photos of food) into suggested
-      grocery or pantry lines.
+      voice or images you submit (for example receipts, menus, or photos of food) into
+      suggested grocery or pantry lines, and classifying item names you already confirmed.
     </p>
 
     <h3>Cloud AI processing</h3>
@@ -435,6 +443,22 @@
       If you explicitly enable optional ingredient-matching help in Settings, anonymised
       mapping votes may be sent to improve shared dictionary quality. This is
       <strong>off by default</strong> and can be disabled at any time.
+    </p>
+
+    <h3>Where to shop and store websites</h3>
+    <p>
+      Where to shop and store tips can look up product names in our catalog while you are
+      signed in, so we can show shops and offers. Opening a shop website or checkout
+      <strong>leaves PantryTalk</strong>. That shop’s own terms and privacy policy apply to
+      your visit. We do not receive your payment details.
+    </p>
+    <p>
+      If anonymous product statistics are on, a signed-in tap that opens a shop may be stored
+      as country, an optional postcode, which store, an optional item name, and which screen
+      you used. We do <strong>not</strong> store your account id on that row, and we do
+      <strong>not</strong> use it for advertising. You can turn anonymous statistics off in
+      Settings; that stops new shop-link rows. Because those rows are not tied to your
+      account, we cannot always delete one specific past click.
     </p>
 
     <h2 id="cloud-backup">5. Pro cloud backup (opt-in)</h2>
@@ -500,8 +524,10 @@
 
     <h2 id="shared-household">7. Shared Household (optional)</h2>
     <p>
-      Shared Household is <strong>optional</strong> and tied to paid access under PantryTalk
-      Plus or membership in a household someone else created. When you create or join,
+      Shared Household is <strong>optional</strong>. Any signed-in user may create or join
+      one, within the limits of their plan. Free households are smaller; paid plans under
+      PantryTalk Plus raise member and storage limits. Those limits are shown in the App.
+      When you create or join,
       selected grocery, pantry, receipt, and related household data sync via our cloud so
       members stay aligned. Invite and approve controls who joins (member limits are shown
       in the App). You can leave; admins control household lifecycle as described in the App.
@@ -603,6 +629,10 @@
         If you export a list as plain text through your device’s share sheet, you are
         responsible for where that text is sent.
       </li>
+      <li>
+        If you open a store website from Where to shop, you leave PantryTalk. The shop’s
+        prices, checkout, and privacy policy are the shop’s, not ours.
+      </li>
     </ul>
     <p>
       If we materially change cloud AI responsibilities, we will update this policy and may
@@ -619,8 +649,9 @@
     </ul>
     <p>
       Each provider processes data only as needed to perform their service. Their own privacy
-      policies apply to infrastructure they control. We do not sell your personal data to
-      advertisers or data brokers.
+      policies apply to infrastructure they control. When you open a store website, that shop
+      is not our processor for your visit — its own policy applies. We do not sell your
+      personal data to advertisers or data brokers.
     </p>
 
     <h2 id="legal-bases">13. Legal bases for processing (GDPR)</h2>
@@ -630,7 +661,8 @@
         <strong>Performance of a contract</strong> — to provide AI parsing when you request it,
         manage your account sign-in, enforce fair-use quotas, sync shared grocery lists
         when you choose to share or join, sync Shared Household data when you create or join,
-        and deliver live grocery alerts when enabled and you are eligible.
+        look up shops when you use Where to shop, and deliver live grocery alerts when
+        enabled and you are eligible.
       </li>
       <li>
         <strong>Consent</strong> — for optional ingredient-mapping contributions and, where
@@ -638,8 +670,9 @@
         in Settings without affecting the lawfulness of prior processing.
       </li>
       <li>
-        <strong>Legitimate interests</strong> — to keep our API secure, prevent abuse, and
-        improve reliability (balanced against your privacy rights).
+        <strong>Legitimate interests</strong> — to keep our API secure, prevent abuse,
+        understand which shop links are useful (anonymous statistics, which you can turn
+        off), and improve reliability (balanced against your privacy rights).
       </li>
     </ul>
     <p>
@@ -658,8 +691,17 @@
       <li><strong>Quota / usage counters:</strong> retained for the current fair-use period shown in the App, then reset or aggregated.</li>
       <li><strong>Authentication records:</strong> retained while your account is active; deleted on account deletion request.</li>
       <li><strong>Optional mapping votes:</strong> retained only as long as needed for the dictionary feature.</li>
+      <li><strong>Shop-link rows:</strong> kept without your account id to understand which shops are useful. Turn off anonymous statistics to stop new rows.</li>
       <li><strong>Service wind-down:</strong> if we discontinue the App or cloud features, cloud personal data is handled as described in §15.</li>
     </ul>
+    <p>
+      We will use reasonable efforts to keep on-device and cloud data available and intact.
+      Unexpected events — including device failure or loss, software errors, interrupted sync,
+      outages, accidents, or failures of our providers — can still cause loss, corruption, or
+      unavailability. To the maximum extent permitted by applicable law, we are not liable for
+      that loss. Keeping your own copy of important information is your responsibility. The
+      limitation of liability is set out in the <a href="terms.html">Terms of Service</a>.
+    </p>
 
     <h2 id="discontinuation">15. If the service ends</h2>
     <p>
